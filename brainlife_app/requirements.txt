@@ -1,0 +1,14 @@
+# Packages for register_section.py (PyTorch comes with the Docker base image; elsewhere install the CUDA build of
+# PyTorch that matches the machine first: https://pytorch.org/get-started/locally/).
+voxelmorph==0.2         # VoxelMorph 0.2 needs the matching neurite 0.2
+neurite==0.2
+numpy
+scipy
+nibabel
+pynrrd
+matplotlib
+pillow                  # JPEG and PNG inputs
+tifffile                # TIFF inputs
+opencv-python-headless
+zarr>=3.0               # the LSFM Zarr stores are Zarr format 3
+numcodecs

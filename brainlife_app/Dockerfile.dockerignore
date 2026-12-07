@@ -1,0 +1,8 @@
+# Only the code the app needs goes into the image (not data/, results/, models/ or the notebooks).
+*
+!src
+!zarr_3d_registration/zreg
+!zarr_3d_registration/apply_registration.py
+!brainlife_app
+brainlife_app/tests
+**/__pycache__

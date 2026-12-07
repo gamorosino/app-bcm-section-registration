@@ -1,0 +1,29 @@
+{
+ "description": "anatomix settings from trial 23 of 99 (mean TRE 216.8 on the tuning slices)",
+ "variant": "anatomix",
+ "weights": "",
+ "features": "anatomix+mindssc",
+ "mask_features": true,
+ "mind_radius": 1,
+ "mind_dilation": 2,
+ "ncc_window": 15,
+ "levels": [
+  16,
+  8,
+  4,
+  2
+ ],
+ "iters": [
+  400,
+  400,
+  400,
+  400
+ ],
+ "learning_rate": 0.49999999999999994,
+ "smoothness_weight": 1.651884642955942,
+ "mask_weight": 0.010000000000000004,
+ "fold_weight": 10.0,
+ "int_steps": 7,
+ "seed": 0,
+ "log_every": 100
+}

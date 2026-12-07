@@ -1,0 +1,17 @@
+{
+ "description": "SynthMorph with the official 2D demo settings: 256 px input, 1 pass, min-max scaling (mean TRE 213.0 on the tuning slices, 115.0 on held-out slice 77; better there than the best of the 100-trial search, see results/synthmorph_tuning)",
+ "weights": "synthmorph_demo_2d.h5",
+ "enc": [256, 256, 256, 256],
+ "dec": [256, 256, 256, 256, 256, 256, 256, 256],
+ "int_steps": 7,
+ "int_resolution": 2,
+ "svf_resolution": 2,
+ "pad_multiple": 16,
+ "long_side": 256,
+ "passes": 1,
+ "inputs": "reference",
+ "normalize": "minmax",
+ "invert_moving": false,
+ "mask_inputs": false,
+ "flow_smooth": 0.0
+}

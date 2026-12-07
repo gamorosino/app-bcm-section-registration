@@ -1,0 +1,17 @@
+{
+  "name": "pre_all",
+  "description": "All steps: intensity clipping, log transform, adaptive thresholding, normalization (z-score) and tissue segmentation.",
+  "slices": [
+    "077",
+    "097",
+    "099",
+    "103"
+  ],
+  "preprocessing": {
+    "intensity_clipping": true,
+    "log_moving": true,
+    "adaptive_threshold": true,
+    "normalization": true,
+    "tissue_segmentation": true
+  }
+}

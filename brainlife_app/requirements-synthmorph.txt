@@ -1,0 +1,22 @@
+# The SynthMorph environment (--method synthmorph), separate from the app's: SynthMorph needs the TensorFlow
+# voxelmorph, the app the PyTorch voxelmorph 0.2 (same package name). Python 3.10-3.12. Same pins as
+# deep_registration/synthmorph/requirements.txt (the official 2D SynthMorph demo's environment).
+#   python3 -m venv .venv-synthmorph
+#   .venv-synthmorph/bin/pip install -r brainlife_app/requirements-synthmorph.txt
+#   .venv-synthmorph/bin/pip install --no-deps \
+#       https://github.com/adalca/neurite/archive/17aa080540b61e72ed1f5f37378df41c8278dc3e.zip \
+#       https://github.com/voxelmorph/voxelmorph/archive/cc84aa7fe255bac6f3bad6f124106e61ea9312cf.zip
+# On a Mac, use plain "tensorflow==2.17.0" (no CUDA) and a native arm64 Python.
+tensorflow[and-cuda]==2.17.0
+keras==3.4.1
+numpy==1.26.4
+scipy==1.15.3
+h5py==3.16.0
+matplotlib==3.10.9
+nibabel==5.4.2
+scikit-image==0.25.2
+scikit-learn==1.7.2
+tqdm==4.70.1
+pystrum==0.4
+six==1.17.0
+packaging==26.3

@@ -1,0 +1,92 @@
+{
+ "created": "2026-11-07",
+ "base_experiment": "pre_all",
+ "preprocessing": {
+  "intensity_clipping": true,
+  "clip_method": "percentile",
+  "clip_percentiles": [
+   0.5,
+   99.5
+  ],
+  "log_moving": true,
+  "adaptive_threshold": true,
+  "adaptive_method": "otsu_tiles",
+  "adaptive_tile": 64,
+  "adaptive_block_size": 51,
+  "adaptive_c": 2.0,
+  "adaptive_local_method": "gaussian",
+  "normalization": true,
+  "norm_method": "zscore",
+  "tissue_segmentation": true
+ },
+ "training": {
+  "max_dim": 512,
+  "n_iters": 3000,
+  "learning_rate": 0.0002020087600889526,
+  "lr_decay": true,
+  "ncc_window": 7,
+  "smoothness_weight": 6.699743210305674,
+  "mask_weight": 10.0,
+  "fold_weight": 10.0,
+  "int_downsize": 2,
+  "int_steps": 9,
+  "enc_features": [
+   16,
+   32,
+   32,
+   32
+  ],
+  "dec_features": [
+   32,
+   32,
+   32,
+   32,
+   32,
+   16,
+   16
+  ],
+  "seed": 0,
+  "num_threads": 4,
+  "log_every": 500
+ },
+ "tuned_params_from": "results/tuning/summary.json",
+ "cerebellum_template": "slice 077",
+ "tuning_n_trials": 99,
+ "tuning_n_complete": 99,
+ "tuning_best_trial": 93,
+ "tuning_slices": [
+  "078",
+  "079",
+  "096",
+  "097",
+  "098",
+  "099",
+  "100",
+  "101",
+  "102",
+  "103"
+ ],
+ "tuning_mean_tre": {
+  "current": 405.96809644167905,
+  "tuned": 240.65454264161136
+ },
+ "tuning_test_slice": {
+  "slice": "077",
+  "n_landmarks": 20,
+  "current_mean_tre_ci": [
+   127.14495,
+   80.67040750000001,
+   171.83652
+  ],
+  "tuned_mean_tre_ci": [
+   120.1019,
+   78.0591425,
+   160.45584374999996
+  ],
+  "change_ci": [
+   -7.043050000000003,
+   -13.802546249999999,
+   1.1444562499999955
+  ]
+ }
+}

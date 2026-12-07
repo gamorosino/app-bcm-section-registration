@@ -1,0 +1,15 @@
+{
+  "method": "synthmorph",
+  "psoct": "input/psoct/Slice_077_Ref.nrrd",
+  "lsfm": "input/lsfm/077_488_small.nrrd",
+  "zarr": "input/zarr/MN31_S077_251018_visor_488.zarr",
+  "psoct_landmarks": "",
+  "lsfm_landmarks": "",
+  "slice": "077",
+  "lsfm_orientation": "auto",
+  "zarr_orientation": "auto",
+  "zarr_level": 2,
+  "out_scale": 0.5,
+  "no_cerebellum": false,
+  "zarr_unregistered": false
+}

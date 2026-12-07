@@ -1,0 +1,173 @@
+{
+ "name": "brainlife_model",
+ "description": "Settings of 'pre_all' (All steps: intensity clipping, log transform, adaptive thresholding, normalization (z-score) and tissue segmentation.) with tuned VoxelMorph training hyperparameters.",
+ "slices": null,
+ "preprocessing": {
+  "intensity_clipping": true,
+  "clip_method": "percentile",
+  "clip_percentiles": [
+   0.5,
+   99.5
+  ],
+  "log_moving": true,
+  "adaptive_threshold": true,
+  "adaptive_method": "otsu_tiles",
+  "adaptive_tile": 64,
+  "adaptive_block_size": 51,
+  "adaptive_c": 2.0,
+  "adaptive_local_method": "gaussian",
+  "normalization": true,
+  "norm_method": "zscore",
+  "tissue_segmentation": true
+ },
+ "affine": {
+  "sigmas": [
+   8,
+   4,
+   2
+  ],
+  "iters": 300,
+  "orientation_iters": 150,
+  "learning_rate": 0.002,
+  "orient_fn_weight": 0.3,
+  "cover_fn_weight": 0.1,
+  "orientation_warn_margin": 0.002,
+  "lsfm_orientation": {}
+ },
+ "cerebellum": {
+  "template_slice": "077",
+  "template_polygon": [
+   [
+    5150,
+    8700
+   ],
+   [
+    5350,
+    8350
+   ],
+   [
+    5800,
+    8000
+   ],
+   [
+    6250,
+    7680
+   ],
+   [
+    6600,
+    7580
+   ],
+   [
+    7000,
+    7550
+   ],
+   [
+    7350,
+    7800
+   ],
+   [
+    7600,
+    8400
+   ],
+   [
+    7750,
+    9100
+   ],
+   [
+    7750,
+    9950
+   ],
+   [
+    7500,
+    10350
+   ],
+   [
+    7350,
+    10950
+   ],
+   [
+    6950,
+    11450
+   ],
+   [
+    6450,
+    11650
+   ],
+   [
+    5750,
+    11700
+   ],
+   [
+    5450,
+    11500
+   ],
+   [
+    5250,
+    11250
+   ],
+   [
+    5080,
+    11050
+   ],
+   [
+    5000,
+    10200
+   ],
+   [
+    4880,
+    9800
+   ],
+   [
+    4860,
+    9300
+   ],
+   [
+    4960,
+    9000
+   ]
+  ],
+  "grow": 15,
+  "exclude_open": 3,
+  "exclude_margin": 2
+ },
+ "training": {
+  "max_dim": 512,
+  "n_iters": 3000,
+  "learning_rate": 0.0002020087600889526,
+  "lr_decay": true,
+  "ncc_window": 7,
+  "smoothness_weight": 6.699743210305674,
+  "mask_weight": 10.0,
+  "fold_weight": 10.0,
+  "int_downsize": 2,
+  "int_steps": 9,
+  "enc_features": [
+   16,
+   32,
+   32,
+   32
+  ],
+  "dec_features": [
+   32,
+   32,
+   32,
+   32,
+   32,
+   16,
+   16
+  ],
+  "seed": 0,
+  "num_threads": 4,
+  "log_every": 500
+ },
+ "evaluation": {
+  "use_manual_segmentations": true,
+  "auto_segmentation_for_dice": false,
+  "seg_files": {
+   "fixed": "PS-OCT-Segment-{slice}.nii",
+   "moving": "LSFM-Segment-{slice}.nii"
+  },
+  "save_full_res": false
+ },
+ "tear_masks": {}
+}
