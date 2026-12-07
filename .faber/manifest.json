@@ -9,7 +9,11 @@
     "method": {
       "id": "method",
       "type": "enum",
-      "options": ["synthmorph", "voxelmorph", "anatomix"],
+      "options": [
+        {"label": "SynthMorph", "value": "synthmorph", "desc": "Pretrained network, ~1 min per section (recommended)"},
+        {"label": "VoxelMorph", "value": "voxelmorph", "desc": "Trains on each section pair, ~10 min on CPU / ~30 s on GPU"},
+        {"label": "anatomix",   "value": "anatomix",   "desc": "Pretrained anatomy network, ~3 min per section"}
+      ],
       "default": "synthmorph",
       "desc": "Registration model: synthmorph (pretrained, ~1 min, recommended), voxelmorph (trains on each pair, ~10 min), anatomix (pretrained, ~3 min).",
       "advanced": false
