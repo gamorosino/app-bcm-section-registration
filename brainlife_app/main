@@ -15,4 +15,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import register_section  # noqa: E402
 
 if __name__ == "__main__":
-    sys.exit(register_section.main(["--brainlife-config", "config.json", "--out", "output"]))
+    out_dir = Path("output") / "registered_lsfm"
+    ret = register_section.main(["--brainlife-config", "config.json", "--out", str(out_dir)])
+    if ret == 0:
+        src = out_dir / "registered_lsfm.nrrd"
+        if src.exists():
+            src.rename(out_dir / "slice.nrrd")
+    sys.exit(ret)

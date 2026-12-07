@@ -1,0 +1,100 @@
+{
+  "name": "BCM Section Registration",
+  "github": "gamorosino/app-bcm-section-registration",
+  "github_branch": "main",
+  "config": {
+    "psoct": {"type": "input", "file_id": "slice", "input_id": "psoct"},
+    "lsfm":  {"type": "input", "file_id": "slice", "input_id": "lsfm"},
+    "zarr":  {"type": "input", "file_id": "zarr",  "input_id": "zarr"},
+    "method": {
+      "id": "method",
+      "type": "enum",
+      "options": ["synthmorph", "voxelmorph", "anatomix"],
+      "default": "synthmorph",
+      "desc": "Registration model: synthmorph (pretrained, ~1 min, recommended), voxelmorph (trains on each pair, ~10 min), anatomix (pretrained, ~3 min).",
+      "advanced": false
+    },
+    "lsfm_orientation": {
+      "id": "lsfm_orientation",
+      "type": "string",
+      "default": "auto",
+      "placeholder": "auto",
+      "desc": "LSFM orientation search: 'auto' tries 4 rotations with/without mirroring. Force one with e.g. '180,1' (degrees CCW, mirrored).",
+      "advanced": false
+    },
+    "zarr_orientation": {
+      "id": "zarr_orientation",
+      "type": "string",
+      "default": "auto",
+      "placeholder": "auto",
+      "desc": "How the 3D Zarr planes relate to the 2D LSFM: 'auto', or 'transpose,flip_rows,flip_cols' (e.g. '0,1,0' for strip stores).",
+      "advanced": true
+    },
+    "zarr_level": {
+      "id": "zarr_level",
+      "type": "number",
+      "default": 2,
+      "desc": "Zarr pyramid level to read (default 2 ≈ quarter-resolution per side, matching the 2D LSFM).",
+      "advanced": true
+    },
+    "out_scale": {
+      "id": "out_scale",
+      "type": "number",
+      "default": 0.5,
+      "desc": "Output resolution relative to the full PS-OCT frame (0 < scale ≤ 1; default 0.5).",
+      "advanced": true
+    },
+    "no_cerebellum": {
+      "id": "no_cerebellum",
+      "type": "boolean",
+      "default": false,
+      "desc": "Skip cerebellum exclusion. Enable for sections with no cerebellum.",
+      "advanced": false
+    },
+    "zarr_unregistered": {
+      "id": "zarr_unregistered",
+      "type": "boolean",
+      "default": false,
+      "desc": "Also write the 3D Zarr with orientation only (no deformable warp), for comparison.",
+      "advanced": true
+    }
+  },
+  "inputs": [
+    {
+      "id": "psoct",
+      "desc": "PS-OCT 2D brain section (NRRD). Fixed image; outputs are in its frame.",
+      "datatype": "neuro/ps-oct/slice",
+      "datatype_tags": [],
+      "optional": false,
+      "multi": false,
+      "advanced": false
+    },
+    {
+      "id": "lsfm",
+      "desc": "LSFM 2D brain section of the same section (NRRD). Moving image, registered onto the PS-OCT.",
+      "datatype": "neuro/lsfm/slice",
+      "datatype_tags": [],
+      "optional": false,
+      "multi": false,
+      "advanced": false
+    },
+    {
+      "id": "zarr",
+      "desc": "3D LSFM Zarr for the same section. When provided, the 2D transform is applied to every depth plane.",
+      "datatype": "neuro/ome-zarr",
+      "datatype_tags": [],
+      "optional": true,
+      "multi": false,
+      "advanced": false
+    }
+  ],
+  "outputs": [
+    {
+      "id": "registered_lsfm",
+      "desc": "LSFM section resampled onto the PS-OCT grid (registered_lsfm.nrrd → slice.nrrd).",
+      "datatype": "neuro/lsfm/slice",
+      "datatype_tags": ["registered"],
+      "archive": true
+    }
+  ]
+}
